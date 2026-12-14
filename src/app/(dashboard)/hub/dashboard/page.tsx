@@ -1,4 +1,5 @@
 import React from 'react';
+import { PrintReportButton } from '../../../../presentation/components/reports/print-report-button';
 import Link from 'next/link';
 import {
   Package,
@@ -55,6 +56,7 @@ export default async function HubDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <PrintReportButton label="In báo cáo KPI" />
           <Link href="/shipments/inbound">
             <Button variant="primary" size="sm" className="font-semibold shadow-xs">
               <PackageCheck className="w-4 h-4 mr-1.5" />

@@ -12,6 +12,7 @@ import { useServerAction } from '../../../../presentation/hooks/use-server-actio
 import { useAudioFeedback } from '../../../../presentation/hooks/use-audio-feedback';
 import { reviewCODSettlementAction, getCODSettlementsListAction } from '../../../../presentation/actions/cod.actions';
 import type { ReviewCODSettlementInputDTO } from '../../../../application/dtos/cod.dto';
+import { PrintReportButton } from '../../../../presentation/components/reports/print-report-button';
 
 interface SettlementItem {
   id: string;
@@ -118,6 +119,7 @@ export default function HubCODSettlementsPage() {
             </p>
           </div>
         </div>
+        <PrintReportButton label="In danh sách COD" />
       </div>
 
       {/* Thông báo kết quả */}

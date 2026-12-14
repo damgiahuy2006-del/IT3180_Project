@@ -14,6 +14,7 @@ import { KiotAccordionFilter } from '../../../presentation/components/ui/kiot-ac
 import { KiotOrdersTable } from '../../../presentation/components/orders/kiot-orders-table';
 import { KiotSummaryFooter } from '../../../presentation/components/ui/kiot-summary-footer';
 import type { OrderStatus } from '../../../domain/constants/order-status.constant';
+import { ExportOrdersButton } from '../../../presentation/components/orders/export-orders-button';
 
 export interface OrdersPageProps {
   searchParams: Promise<{
@@ -90,6 +91,7 @@ export default async function OrdersListPage({ searchParams }: OrdersPageProps) 
 
         {/* Action Controls */}
         <div className="flex items-center gap-2">
+          <ExportOrdersButton orders={items.map((o) => ({ ...o, createdAt: o.createdAt.toISOString() }))} />
           <Link href="/orders/import">
             <button
               type="button"
